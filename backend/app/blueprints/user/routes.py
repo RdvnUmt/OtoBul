@@ -43,5 +43,9 @@ def update_user():
 def get_user():
     data = request.args.to_dict()
     response = get_user_controller(data)
-    
+
+    # Şifre özeti (hash) istemciye gönderilmez.
+    if isinstance(response[0], dict):
+        response[0].pop('sifre', None)
+
     return response

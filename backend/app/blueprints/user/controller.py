@@ -1,6 +1,6 @@
 from sqlalchemy.sql import text
 from app.blueprints.user.service import add_service, delete_service, update_service,get_service
-from app.utils.utils import dynamic_insert_parser
+from app.utils.utils import dynamic_insert_parser, set_clause
 import bcrypt
 
 def add_user_controller(data):
@@ -38,11 +38,7 @@ def update_user_controller(data):
             hashed = bcrypt.hashpw(plain_pw.encode('utf-8'), bcrypt.gensalt())
             data['sifre'] = hashed.decode('utf-8')
 
-    resultstr = ""
-    for item in(data.keys()):
-        resultstr =  resultstr  + f"{item} = :{item},"
-
-    object_set_sql = resultstr[:len(resultstr)-1]
+    object_set_sql = set_clause(data)
 
     statement  =text(f"""UPDATE Kullanici SET {object_set_sql}  WHERE kullanici.kullanici_id = :kullanici_id;""")
     response = update_service(data,statement)

@@ -1,6 +1,6 @@
 from sqlalchemy.sql import text
 from app.blueprints.devre_mulk.service import add_service,delete_service,update_service, get_service
-from app.utils.utils import get_method_parser
+from app.utils.utils import get_method_parser, set_clause
 from app.policies.policies import id_control_policy
 
 def add_devre_mulk_controller(data):
@@ -59,11 +59,7 @@ def update_devre_mulk_controller(data):
     if not (id_control_policy("devre_mulk", "devre_id", data)):
         return "Bunu yapmaya yetkiniz yok!",401
 
-    resultstr = ""
-    for item in(data.keys()):
-        resultstr =  resultstr  + f"{item} = :{item},"
-
-    object_set_sql = resultstr[:len(resultstr)-1]
+    object_set_sql = set_clause(data)
 
     statement = text(f""" UPDATE devre_mulk
                         INNER JOIN yerleske_ilan ON yerleske_ilan.yerleske_id = devre_mulk.yerleske_id

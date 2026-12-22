@@ -3,8 +3,7 @@
 		"_postman_id": "e21e1b9d-2b87-462f-b5ca-8bd46a2f1726",
 		"name": "Bil372",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "40072830",
-		"_collection_link": "https://taha-tavlan.postman.co/workspace/Taha-Tavlan-Workspace~f679919e-8592-4ffa-8419-00aa48f11818/collection/40072830-e21e1b9d-2b87-462f-b5ca-8bd46a2f1726?action=share&source=collection_link&creator=40072830"
+		"_exporter_id": "40072830"
 	},
 	"item": [
 		{
@@ -17,7 +16,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"adres_id\": \"1\",\r\n    \"email\": \"rid18@gmail.com\",\r\n    \"sifre\": \"12345\",\r\n    \"ad\": \"Umut\",\r\n    \"soyad\": \"Neymar\",\r\n    \"telefon_no\": \"+906626256265\",\r\n    \"kullanici_tipi\": \"normal\",\r\n    \"olusturulma_tarihi\": \"2025-11-30 23:29:26\",\r\n    \"guncellenme_tarihi\": \"2025-11-30 23:29:26\"\r\n}",
+							"raw": "{\r\n    \"adres_id\": \"1\",\r\n    \"email\": \"kullanici1@otobul.test\",\r\n    \"sifre\": \"12345\",\r\n    \"ad\": \"Umut\",\r\n    \"soyad\": \"Neymar\",\r\n    \"telefon_no\": \"+906626256265\",\r\n    \"kullanici_tipi\": \"normal\",\r\n    \"olusturulma_tarihi\": \"2025-11-30 23:29:26\",\r\n    \"guncellenme_tarihi\": \"2025-11-30 23:29:26\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -116,7 +115,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"email\": \"tahatvln@gmail.com\"\r\n}",
+							"raw": "{\r\n    \"email\": \"kullanici2@otobul.test\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -456,7 +455,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"ulke\": \"Yunanistan\",\r\n    \"sehir\": \"The Hobbi12t\",\r\n    \"ilce\": \"Tolkien\",\r\n    \"mahalle\": \"Yusuf\",\r\n    \"cadde\": \"Çoban\",\r\n    \"sokak\": \"Çıkrıkçı\",\r\n    \"bina_no\": 640,\r\n    \"daire_no\": 45,\r\n    \"posta_kodu\": \"06560\",\r\n    \"olusturulma_tarihi\": \"2025-11-30 23:29:26\",\r\n    \"guncellenme_tarihi\": \"2025-11-30 23:29:26\",\r\n    \"kategori_ismi\": \"Otomobil\",\r\n    \"kullanici_id\": 1,\r\n    \"baslik\": \"Araç satılık\",\r\n    \"aciklama\": \"Aracımız 144Hpdir temizdir sadedir!\",\r\n    \"fiyat\": 1450000,\r\n    \"ilan_tipi\": \"Satılık\",\r\n    \"kredi_uygunlugu\": 0,\r\n    \"kimden\": \"Sahibinden\",\r\n    \"takas\": 1,\r\n    \"marka_name\": \"Peugot\",\r\n    \"seri_ismi\": \"T3\",\r\n    \"model_ismi\": \"Transporter\",\r\n    \"model_yili\": 2004,\r\n    \"mensei\": \"Fransa\",\r\n    \"vasita_tipi\": \"Araç\",\r\n    \"yakit_tipi\": \"Benzin\",\r\n    \"vites\": \"R4\",\r\n    \"arac_durumu\": \"İyi\",\r\n    \"km\": 10500,\r\n    \"motor_gucu\": 100,\r\n    \"motor_hacmi\": 2500,\r\n    \"renk\": \"kırmızı\",\r\n    \"garanti\": \"3 yıl\",\r\n    \"agir_hasar_kaydi\": 1,\r\n    \"plaka_uyruk\": \"TR\",\r\n    \"kasa_tipi\": \"Hackback\",\r\n    \"cekis\": \"Önden Çekiş\"\r\n}",
+							"raw": "{\r\n    \"ulke\": \"Yunanistan\",\r\n    \"sehir\": \"The Hobbi12t\",\r\n    \"ilce\": \"Tolkien\",\r\n    \"mahalle\": \"Merkez\",\r\n    \"cadde\": \"Atatürk\",\r\n    \"sokak\": \"Çıkrıkçı\",\r\n    \"bina_no\": 640,\r\n    \"daire_no\": 45,\r\n    \"posta_kodu\": \"06560\",\r\n    \"olusturulma_tarihi\": \"2025-11-30 23:29:26\",\r\n    \"guncellenme_tarihi\": \"2025-11-30 23:29:26\",\r\n    \"kategori_ismi\": \"Otomobil\",\r\n    \"kullanici_id\": 1,\r\n    \"baslik\": \"Araç satılık\",\r\n    \"aciklama\": \"Aracımız 144Hpdir temizdir sadedir!\",\r\n    \"fiyat\": 1450000,\r\n    \"ilan_tipi\": \"Satılık\",\r\n    \"kredi_uygunlugu\": 0,\r\n    \"kimden\": \"Sahibinden\",\r\n    \"takas\": 1,\r\n    \"marka_name\": \"Peugot\",\r\n    \"seri_ismi\": \"T3\",\r\n    \"model_ismi\": \"Transporter\",\r\n    \"model_yili\": 2004,\r\n    \"mensei\": \"Fransa\",\r\n    \"vasita_tipi\": \"Araç\",\r\n    \"yakit_tipi\": \"Benzin\",\r\n    \"vites\": \"R4\",\r\n    \"arac_durumu\": \"İyi\",\r\n    \"km\": 10500,\r\n    \"motor_gucu\": 100,\r\n    \"motor_hacmi\": 2500,\r\n    \"renk\": \"kırmızı\",\r\n    \"garanti\": \"3 yıl\",\r\n    \"agir_hasar_kaydi\": 1,\r\n    \"plaka_uyruk\": \"TR\",\r\n    \"kasa_tipi\": \"Hackback\",\r\n    \"cekis\": \"Önden Çekiş\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -592,7 +591,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\"ulke\": \"Yunanistan\", \"sehir\": \"The Hobbi12t\", \"ilce\": \"Tolkien\", \"mahalle\": \"Yusuf\", \"cadde\": \"Çoban\", \"sokak\": \"Çıkrıkçı\", \"bina_no\": 640, \"daire_no\": 45, \"posta_kodu\": \"06560\", \"olusturulma_tarihi\": \"2025-11-30 23:29:26\", \"guncellenme_tarihi\": \"2025-11-30 23:29:26\",\r\n    \"kategori_ismi\":\"Otomobil\",\r\n     \"kullanici_id\": 11,\"baslik\": \"Araç satılık\", \"aciklama\": \"Aracımız 144Hpdir temizdir sadedir!\",\"fiyat\": 1450000,\"ilan_tipi\": \"Satılık\",\"kredi_uygunlugu\": 0,\"kimden\": \"Sahibinden\",\"takas\": 1,\r\n     \"marka_name\": \"Peugot\",\r\n      \"seri_ismi\": \"T3\",\r\n      \"model_ismi\": \"Transporter\", \"model_yili\": 2004, \"mensei\":\"Fransa\",\r\n      \"vasita_tipi\": \"Araç\", \"yakit_tipi\": \"Benzin\", \"vites\": \"R4\",\"arac_durumu\": \"İyi\",\"km\": 10500, \"motor_gucu\": 100, \"motor_hacmi\": 2500,\"renk\": \"kırmızı\",\"garanti\": \"3 yıl\",\"agir_hasar_kaydi\": 1,\"plaka_uyruk\": \"TR\",\r\n        \"zamanlama_tipi\":\"Çift Zamanlama\", \"silindir_sayisi\":3, \"sogutma\":\"Su soğutma\"\r\n      }\r\n",
+							"raw": "{\"ulke\": \"Yunanistan\", \"sehir\": \"The Hobbi12t\", \"ilce\": \"Tolkien\", \"mahalle\": \"Merkez\", \"cadde\": \"Atatürk\", \"sokak\": \"Çıkrıkçı\", \"bina_no\": 640, \"daire_no\": 45, \"posta_kodu\": \"06560\", \"olusturulma_tarihi\": \"2025-11-30 23:29:26\", \"guncellenme_tarihi\": \"2025-11-30 23:29:26\",\r\n    \"kategori_ismi\":\"Otomobil\",\r\n     \"kullanici_id\": 11,\"baslik\": \"Araç satılık\", \"aciklama\": \"Aracımız 144Hpdir temizdir sadedir!\",\"fiyat\": 1450000,\"ilan_tipi\": \"Satılık\",\"kredi_uygunlugu\": 0,\"kimden\": \"Sahibinden\",\"takas\": 1,\r\n     \"marka_name\": \"Peugot\",\r\n      \"seri_ismi\": \"T3\",\r\n      \"model_ismi\": \"Transporter\", \"model_yili\": 2004, \"mensei\":\"Fransa\",\r\n      \"vasita_tipi\": \"Araç\", \"yakit_tipi\": \"Benzin\", \"vites\": \"R4\",\"arac_durumu\": \"İyi\",\"km\": 10500, \"motor_gucu\": 100, \"motor_hacmi\": 2500,\"renk\": \"kırmızı\",\"garanti\": \"3 yıl\",\"agir_hasar_kaydi\": 1,\"plaka_uyruk\": \"TR\",\r\n        \"zamanlama_tipi\":\"Çift Zamanlama\", \"silindir_sayisi\":3, \"sogutma\":\"Su soğutma\"\r\n      }\r\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -728,7 +727,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\"ulke\": \"Yunanistan\", \"sehir\": \"The Hobbi12t\", \"ilce\": \"Tolkien\", \"mahalle\": \"Yusuf\", \"cadde\": \"Çoban\", \"sokak\": \"Çıkrıkçı\", \"bina_no\": 640, \"daire_no\": 45, \"posta_kodu\": \"06560\", \"olusturulma_tarihi\": \"2025-11-30 23:29:26\", \"guncellenme_tarihi\": \"2025-11-30 23:29:26\",\r\n    \"kategori_ismi\":\"Otomobil\",\r\n     \"kullanici_id\": 1,\"baslik\": \"Araç satılık\", \"aciklama\": \"Aracımız 144Hpdir temizdir sadedir!\",\"fiyat\": 1450000,\"ilan_tipi\": \"Satılık\",\"kredi_uygunlugu\": 0,\"kimden\": \"Sahibinden\",\"takas\": 1,\r\n     \"marka_name\": \"Peugot\",\r\n      \"seri_ismi\": \"T3\",\r\n      \"model_ismi\": \"Transporter\", \"model_yili\": 2004, \"mensei\":\"Fransa\",\r\n      \"vasita_tipi\": \"Araç\", \"yakit_tipi\": \"Benzin\", \"vites\": \"R4\",\"arac_durumu\": \"İyi\",\"km\": 10500, \"motor_gucu\": 100, \"motor_hacmi\": 2500,\"renk\": \"kırmızı\",\"garanti\": \"3 yıl\",\"agir_hasar_kaydi\": 1,\"plaka_uyruk\": \"TR\",\r\n        \"yatak_sayisi\":2, \"karavan_turu\":\"Motokaravan\", \"karavan_tipi\":\"Ev gibi\"\r\n      }\r\n    ",
+							"raw": "{\"ulke\": \"Yunanistan\", \"sehir\": \"The Hobbi12t\", \"ilce\": \"Tolkien\", \"mahalle\": \"Merkez\", \"cadde\": \"Atatürk\", \"sokak\": \"Çıkrıkçı\", \"bina_no\": 640, \"daire_no\": 45, \"posta_kodu\": \"06560\", \"olusturulma_tarihi\": \"2025-11-30 23:29:26\", \"guncellenme_tarihi\": \"2025-11-30 23:29:26\",\r\n    \"kategori_ismi\":\"Otomobil\",\r\n     \"kullanici_id\": 1,\"baslik\": \"Araç satılık\", \"aciklama\": \"Aracımız 144Hpdir temizdir sadedir!\",\"fiyat\": 1450000,\"ilan_tipi\": \"Satılık\",\"kredi_uygunlugu\": 0,\"kimden\": \"Sahibinden\",\"takas\": 1,\r\n     \"marka_name\": \"Peugot\",\r\n      \"seri_ismi\": \"T3\",\r\n      \"model_ismi\": \"Transporter\", \"model_yili\": 2004, \"mensei\":\"Fransa\",\r\n      \"vasita_tipi\": \"Araç\", \"yakit_tipi\": \"Benzin\", \"vites\": \"R4\",\"arac_durumu\": \"İyi\",\"km\": 10500, \"motor_gucu\": 100, \"motor_hacmi\": 2500,\"renk\": \"kırmızı\",\"garanti\": \"3 yıl\",\"agir_hasar_kaydi\": 1,\"plaka_uyruk\": \"TR\",\r\n        \"yatak_sayisi\":2, \"karavan_turu\":\"Motokaravan\", \"karavan_tipi\":\"Ev gibi\"\r\n      }\r\n    ",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -864,7 +863,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\"ulke\": \"Yunanistan\", \"sehir\": \"The Hobbi12t\", \"ilce\": \"Tolkien\", \"mahalle\": \"Yusuf\", \"cadde\": \"Çoban\", \"sokak\": \"Çıkrıkçı\", \"bina_no\": 640, \"daire_no\": 45, \"posta_kodu\": \"06560\", \"olusturulma_tarihi\": \"2025-11-30 23:29:26\", \"guncellenme_tarihi\": \"2025-11-30 23:29:26\",\r\n    \"kategori_ismi\":\"Otomobil\",\r\n     \"kullanici_id\": 11,\"baslik\": \"Araç satılık\", \"aciklama\": \"Aracımız 144Hpdir temizdir sadedir!\",\"fiyat\": 1450000,\"ilan_tipi\": \"Satılık\",\"kredi_uygunlugu\": 0,\"kimden\": \"Sahibinden\",\"takas\": 1,\r\n     \"marka_name\": \"Peugot\",\r\n      \"seri_ismi\": \"T3\",\r\n      \"model_ismi\": \"Transporter\", \"model_yili\": 2004, \"mensei\":\"Fransa\",\r\n      \"vasita_tipi\": \"Araç\", \"yakit_tipi\": \"Benzin\", \"vites\": \"R4\",\"arac_durumu\": \"İyi\",\"km\": 10500, \"motor_gucu\": 100, \"motor_hacmi\": 2500,\"renk\": \"kırmızı\",\"garanti\": \"3 yıl\",\"agir_hasar_kaydi\": 1,\"plaka_uyruk\": \"TR\",\r\n        \"kabin\":\"Duşakabin\", \"lastik_durumu_yuzde\":90 , \"yatak_sayisi\":10,\"dorse\":1\r\n      }\r\n    ",
+							"raw": "{\"ulke\": \"Yunanistan\", \"sehir\": \"The Hobbi12t\", \"ilce\": \"Tolkien\", \"mahalle\": \"Merkez\", \"cadde\": \"Atatürk\", \"sokak\": \"Çıkrıkçı\", \"bina_no\": 640, \"daire_no\": 45, \"posta_kodu\": \"06560\", \"olusturulma_tarihi\": \"2025-11-30 23:29:26\", \"guncellenme_tarihi\": \"2025-11-30 23:29:26\",\r\n    \"kategori_ismi\":\"Otomobil\",\r\n     \"kullanici_id\": 11,\"baslik\": \"Araç satılık\", \"aciklama\": \"Aracımız 144Hpdir temizdir sadedir!\",\"fiyat\": 1450000,\"ilan_tipi\": \"Satılık\",\"kredi_uygunlugu\": 0,\"kimden\": \"Sahibinden\",\"takas\": 1,\r\n     \"marka_name\": \"Peugot\",\r\n      \"seri_ismi\": \"T3\",\r\n      \"model_ismi\": \"Transporter\", \"model_yili\": 2004, \"mensei\":\"Fransa\",\r\n      \"vasita_tipi\": \"Araç\", \"yakit_tipi\": \"Benzin\", \"vites\": \"R4\",\"arac_durumu\": \"İyi\",\"km\": 10500, \"motor_gucu\": 100, \"motor_hacmi\": 2500,\"renk\": \"kırmızı\",\"garanti\": \"3 yıl\",\"agir_hasar_kaydi\": 1,\"plaka_uyruk\": \"TR\",\r\n        \"kabin\":\"Duşakabin\", \"lastik_durumu_yuzde\":90 , \"yatak_sayisi\":10,\"dorse\":1\r\n      }\r\n    ",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1000,7 +999,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\"ulke\": \"Yunanistan\", \"sehir\": \"The Hobbi12t\", \"ilce\": \"Tolkien\", \"mahalle\": \"Yusuf\", \"cadde\": \"Çoban\", \"sokak\": \"Çıkrıkçı\", \"bina_no\": 640, \"daire_no\": 45, \"posta_kodu\": \"06560\", \"olusturulma_tarihi\": \"2025-11-30 23:29:26\", \"guncellenme_tarihi\": \"2025-11-30 23:29:26\",\r\n    \"kategori_ismi\":\"Otomobil\",\r\n     \"kullanici_id\": 11,\"baslik\": \"Araç satılık\", \"aciklama\": \"Aracımız 144Hpdir temizdir sadedir!\",\"fiyat\": 1450000,\"ilan_tipi\": \"Satılık\",\"kredi_uygunlugu\": 0,\"kimden\": \"Sahibinden\",\"takas\": 1,\r\n        \"emlak_tipi\": \"Daire\",\"m2_brut\": 100,\"m2_net\": 90,\"tapu_durumu\": \"tapulu\",\r\n        \"yerleske_tipi\": \"Daire\",\"oda_sayisi\": 3,\"bina_yasi\": 24, \"bulundugu_kat\": 5,\"kat_sayisi\": 10 ,\"isitma\": \"Merkezi Isıtma\",\"otopark\":1,\r\n         \"donem\": \"51.Dönem\"\r\n      }\r\n    ",
+							"raw": "{\"ulke\": \"Yunanistan\", \"sehir\": \"The Hobbi12t\", \"ilce\": \"Tolkien\", \"mahalle\": \"Merkez\", \"cadde\": \"Atatürk\", \"sokak\": \"Çıkrıkçı\", \"bina_no\": 640, \"daire_no\": 45, \"posta_kodu\": \"06560\", \"olusturulma_tarihi\": \"2025-11-30 23:29:26\", \"guncellenme_tarihi\": \"2025-11-30 23:29:26\",\r\n    \"kategori_ismi\":\"Otomobil\",\r\n     \"kullanici_id\": 11,\"baslik\": \"Araç satılık\", \"aciklama\": \"Aracımız 144Hpdir temizdir sadedir!\",\"fiyat\": 1450000,\"ilan_tipi\": \"Satılık\",\"kredi_uygunlugu\": 0,\"kimden\": \"Sahibinden\",\"takas\": 1,\r\n        \"emlak_tipi\": \"Daire\",\"m2_brut\": 100,\"m2_net\": 90,\"tapu_durumu\": \"tapulu\",\r\n        \"yerleske_tipi\": \"Daire\",\"oda_sayisi\": 3,\"bina_yasi\": 24, \"bulundugu_kat\": 5,\"kat_sayisi\": 10 ,\"isitma\": \"Merkezi Isıtma\",\"otopark\":1,\r\n         \"donem\": \"51.Dönem\"\r\n      }\r\n    ",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1136,7 +1135,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\"ulke\": \"Yunanistan\", \"sehir\": \"The Hobbi12t\", \"ilce\": \"Tolkien\", \"mahalle\": \"Yusuf\", \"cadde\": \"Çoban\", \"sokak\": \"Çıkrıkçı\", \"bina_no\": 640, \"daire_no\": 45, \"posta_kodu\": \"06560\", \"olusturulma_tarihi\": \"2025-11-30 23:29:26\", \"guncellenme_tarihi\": \"2025-11-30 23:29:26\",\r\n    \"kategori_ismi\":\"Otomobil\",\r\n     \"kullanici_id\": 1,\"baslik\": \"Araç satılık\", \"aciklama\": \"Aracımız 144Hpdir temizdir sadedir!\",\"fiyat\": 1450000,\"ilan_tipi\": \"Satılık\",\"kredi_uygunlugu\": 0,\"kimden\": \"Sahibinden\",\"takas\": 1,\r\n        \"emlak_tipi\": \"Daire\",\"m2_brut\": 100,\"m2_net\": 90,\"tapu_durumu\": \"tapulu\",\r\n        \"yerleske_tipi\": \"Daire\",\"oda_sayisi\": 3,\"bina_yasi\": 24, \"bulundugu_kat\": 5,\"kat_sayisi\": 10 ,\"isitma\": \"Merkezi Isıtma\",\"otopark\":1,\r\n        \"apart_sayisi\": 4, \"yatak_sayisi\": 2, \"acik_alan_m2\": 500, \"kapali_alan_m2\": 100, \"zemin_etudu\": 1, \"yapi_durumu\": \"İyi\"\r\n      }\r\n    ",
+							"raw": "{\"ulke\": \"Yunanistan\", \"sehir\": \"The Hobbi12t\", \"ilce\": \"Tolkien\", \"mahalle\": \"Merkez\", \"cadde\": \"Atatürk\", \"sokak\": \"Çıkrıkçı\", \"bina_no\": 640, \"daire_no\": 45, \"posta_kodu\": \"06560\", \"olusturulma_tarihi\": \"2025-11-30 23:29:26\", \"guncellenme_tarihi\": \"2025-11-30 23:29:26\",\r\n    \"kategori_ismi\":\"Otomobil\",\r\n     \"kullanici_id\": 1,\"baslik\": \"Araç satılık\", \"aciklama\": \"Aracımız 144Hpdir temizdir sadedir!\",\"fiyat\": 1450000,\"ilan_tipi\": \"Satılık\",\"kredi_uygunlugu\": 0,\"kimden\": \"Sahibinden\",\"takas\": 1,\r\n        \"emlak_tipi\": \"Daire\",\"m2_brut\": 100,\"m2_net\": 90,\"tapu_durumu\": \"tapulu\",\r\n        \"yerleske_tipi\": \"Daire\",\"oda_sayisi\": 3,\"bina_yasi\": 24, \"bulundugu_kat\": 5,\"kat_sayisi\": 10 ,\"isitma\": \"Merkezi Isıtma\",\"otopark\":1,\r\n        \"apart_sayisi\": 4, \"yatak_sayisi\": 2, \"acik_alan_m2\": 500, \"kapali_alan_m2\": 100, \"zemin_etudu\": 1, \"yapi_durumu\": \"İyi\"\r\n      }\r\n    ",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1272,7 +1271,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\"ulke\": \"Yunanistan\", \"sehir\": \"The Hobbi12t\", \"ilce\": \"Tolkien\", \"mahalle\": \"Yusuf\", \"cadde\": \"Karamürsel\", \"sokak\": \"Çıkrıkçı\", \"bina_no\": 640, \"daire_no\": 45, \"posta_kodu\": \"06560\", \"olusturulma_tarihi\": \"2025-11-30 23:29:26\", \"guncellenme_tarihi\": \"2025-11-30 23:29:26\",\r\n    \"kategori_ismi\":\"Otomobil\",\r\n     \"kullanici_id\": 1,\"baslik\": \"Araç satılık\", \"aciklama\": \"Aracımız 144Hpdir temizdir sadedir!\",\"fiyat\": 1450000,\"ilan_tipi\": \"Kiralık\",\"kredi_uygunlugu\": 0,\"kimden\": \"Sahibinden\",\"takas\": 1,\r\n        \"emlak_tipi\": \"Daire\",\"m2_brut\": 100,\"m2_net\": 90,\"tapu_durumu\": \"tapulu\",\r\n        \"yerleske_tipi\": \"Daire\",\"oda_sayisi\": 3,\"bina_yasi\": 24, \"bulundugu_kat\": 5,\"kat_sayisi\": 10 ,\"isitma\": \"Merkezi Isıtma\",\"otopark\":1,\r\n        \"banyo_sayisi\": 2,\"mutfak_tipi\": \"Birleşik\",\"esyali\": 1,\"kullanim_durumu\": \"Kullanılmıyor\",\"balkon\": 1,\"asansor\": 1,\"site_icinde\": 1,\"site_adi\": \"Mandalin Park\",\"aidat\": 1000\r\n      }\r\n    ",
+							"raw": "{\"ulke\": \"Yunanistan\", \"sehir\": \"The Hobbi12t\", \"ilce\": \"Tolkien\", \"mahalle\": \"Merkez\", \"cadde\": \"Karamürsel\", \"sokak\": \"Çıkrıkçı\", \"bina_no\": 640, \"daire_no\": 45, \"posta_kodu\": \"06560\", \"olusturulma_tarihi\": \"2025-11-30 23:29:26\", \"guncellenme_tarihi\": \"2025-11-30 23:29:26\",\r\n    \"kategori_ismi\":\"Otomobil\",\r\n     \"kullanici_id\": 1,\"baslik\": \"Araç satılık\", \"aciklama\": \"Aracımız 144Hpdir temizdir sadedir!\",\"fiyat\": 1450000,\"ilan_tipi\": \"Kiralık\",\"kredi_uygunlugu\": 0,\"kimden\": \"Sahibinden\",\"takas\": 1,\r\n        \"emlak_tipi\": \"Daire\",\"m2_brut\": 100,\"m2_net\": 90,\"tapu_durumu\": \"tapulu\",\r\n        \"yerleske_tipi\": \"Daire\",\"oda_sayisi\": 3,\"bina_yasi\": 24, \"bulundugu_kat\": 5,\"kat_sayisi\": 10 ,\"isitma\": \"Merkezi Isıtma\",\"otopark\":1,\r\n        \"banyo_sayisi\": 2,\"mutfak_tipi\": \"Birleşik\",\"esyali\": 1,\"kullanim_durumu\": \"Kullanılmıyor\",\"balkon\": 1,\"asansor\": 1,\"site_icinde\": 1,\"site_adi\": \"Mandalin Park\",\"aidat\": 1000\r\n      }\r\n    ",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1541,7 +1540,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \"email\": \"yusufmrz555@gmail.com\",\r\n    \"sifre\": \"sdcsdcsdcdscdsc\",\r\n    \"ad\": \"Kerem\",\r\n    \"soyad\": \"Mirza\",\r\n    \"telefon_no\": \"+906626256265\",\r\n    \"kullanici_tipi\": \"normal\",\r\n    \"olusturulma_tarihi\": \"2026-11-30 23:29:26\",\r\n    \"guncellenme_tarihi\": \"2026-11-30 23:29:26\"\r\n}",
+					"raw": "{\r\n    \"email\": \"kullanici3@otobul.test\",\r\n    \"sifre\": \"sdcsdcsdcdscdsc\",\r\n    \"ad\": \"Kerem\",\r\n    \"soyad\": \"Yılmaz\",\r\n    \"telefon_no\": \"+906626256265\",\r\n    \"kullanici_tipi\": \"normal\",\r\n    \"olusturulma_tarihi\": \"2026-11-30 23:29:26\",\r\n    \"guncellenme_tarihi\": \"2026-11-30 23:29:26\"\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -1572,7 +1571,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\"email\": \"yusufmrz555@gmail.com\", \"sifre\": \"sdcsdcsdcdscdsc\"}",
+					"raw": "{\"email\": \"kullanici3@otobul.test\", \"sifre\": \"sdcsdcsdcdscdsc\"}",
 					"options": {
 						"raw": {
 							"language": "json"

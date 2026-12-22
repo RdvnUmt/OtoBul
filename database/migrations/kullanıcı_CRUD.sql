@@ -2,7 +2,7 @@
 
 -- CREATE
 INSERT INTO Kullanici (adres_id ,email,sifre,ad,soyad,telefon_no,kullanici_tipi,olusturulma_tarihi,guncellenme_tarihi) VALUES
-			(NULL,"yusufmrz22@gmail.com","123456", "Yusuf", "Çoban", "+905424544904", "satıcı", NOW(), NOW());
+			(NULL,"satici2@otobul.test","123456", "Örnek", "Satıcı", "+905550000000", "satıcı", NOW(), NOW());
 
 -- READ
 SELECT * FROM Kullanici;

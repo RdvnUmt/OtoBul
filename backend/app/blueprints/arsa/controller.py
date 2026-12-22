@@ -1,6 +1,6 @@
 from sqlalchemy.sql import text
 from app.blueprints.arsa.service import add_service,delete_service,update_service, get_service
-from app.utils.utils import get_method_parser
+from app.utils.utils import get_method_parser, set_clause
 from app.policies.policies import id_control_policy
 
 def add_arsa_controller(data):
@@ -55,11 +55,7 @@ def update_arsa_controller(data):
     if not (id_control_policy("arsa", "arsa_id", data)):
         return "Bunu yapmaya yetkiniz yok!",401
 
-    resultstr = ""
-    for item in(data.keys()):
-        resultstr =  resultstr  + f"{item} = :{item},"
-
-    object_set_sql = resultstr[:len(resultstr)-1]
+    object_set_sql = set_clause(data)
 
     statement = text(f""" UPDATE arsa
                         INNER JOIN emlak_ilan ON emlak_ilan.emlak_id = arsa.emlak_id

@@ -4,6 +4,8 @@ from app.extensions.tools import toolbar
 import pymysql
 from flask_bcrypt import Bcrypt
 from datetime import timedelta
+import os
+import secrets
 
 pymysql.install_as_MySQLdb()
 
@@ -13,7 +15,9 @@ def create_app():
 
     app.config['SQLALCHEMY_DATABASE_URI'] = ''
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-    app.config['SECRET_KEY'] = 'thisisasecretkey'
+    # Anahtar ortam değişkeninden okunur. Verilmezse her çalıştırmada rastgele
+    # üretilir (yeniden başlatınca oturumlar kapanır).
+    app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') or secrets.token_hex(32)
     app.permanent_session_lifetime = timedelta(days=14)
     CORS(app)
 
@@ -49,6 +53,11 @@ def create_app():
     def handle_exception(e):
         return f"Error 503 Service Unavailable!",503
 
+    @app.errorhandler(ValueError)
+    def handle_value_error(e):
+        # utils.column() geçersiz alan adlarını burada 400'e çevirir.
+        return f"Error 400 Bad Request! {e}",400
+
 
 
     from app.blueprints.favori.routes import favori_route
@@ -81,24 +90,22 @@ def create_app():
 
     @app.route('/login',methods=['POST'])
     def login():
-        data = request.get_json()
-        sifre = data['sifre']
+        data = request.get_json(silent=True) or {}
+        email = data.get('email')
+        sifre = data.get('sifre')
+        if not email or not sifre:
+            return "Lütfen e-posta ve şifre giriniz", 400
 
-        print(sifre)
-        
-        user = get_user_controller(data)
-        print(user)
-        print("User ele geçirildi mi ne oldu!")
-        print(user[0])
-        if bcrypt.check_password_hash(user[0]['sifre'], sifre):
-            print("Login başarılı kaydediliyor")
-            print(user[0])
-            
+        # Yalnızca e-postaya göre ara: kullanici_id ile giriş yapılamasın.
+        user = get_user_controller({'email': email})[0]
+        if isinstance(user, dict) and user.get('email') == email \
+                and bcrypt.check_password_hash(user['sifre'], sifre):
             session.permanent = True
-            session["user"] = user[0] # Sadece user nesnesini al.
+            # Şifre özeti oturumda tutulmaz.
+            session["user"] = {k: v for k, v in user.items() if k != 'sifre'}
 
-            return str(user[0]['kullanici_id']),200
-        else: 
+            return str(user['kullanici_id']),200
+        else:
             return "Şifre veya maili yanlış girdiniz", 400
 
     @app.route('/user', methods=['GET'])

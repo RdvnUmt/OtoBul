@@ -19,11 +19,23 @@ def id_control_policy(func_name,where_id, data):
     from app.blueprints.tir.controller import get_tir_controller
     from app.blueprints.turistik.controller import get_turistik_tesis_controller
 
-    func_to_call = eval(f"get_{func_name}_controller")
-    #get_konut_ilan_controller(data)
+    controllers = {
+        "konut_ilan": get_konut_ilan_controller,
+        "karavan": get_karavan_controller,
+        "arsa": get_arsa_controller,
+        "devre_mulk": get_devre_mulk_controller,
+        "motosiklet": get_motosiklet_controller,
+        "otomobil": get_otomobil_controller,
+        "tir": get_tir_controller,
+        "turistik_tesis": get_turistik_tesis_controller,
+    }
+    func_to_call = controllers[func_name]
 
-    func_arg = {"where": {f"{where_id}": f"{data[f'{where_id}']}"}}
+    if where_id not in data:
+        return False
+    func_arg = {"where": {where_id: f"{data[where_id]}"}}
 
+    # İlan bulunamazsa ya da sorgu hata verirse işlem reddedilir.
     try:
         response = func_to_call(func_arg)
         result_list = response[0]
@@ -31,8 +43,11 @@ def id_control_policy(func_name,where_id, data):
           return False
         db_user_id = result_list[0].get('kullanici_id')
     except Exception:
-        return True
+        return False
 
+    # Bilinen eksik: web arayüzü oturum çerezini göndermiyor. Oturum yoksa
+    # işleme izin veriliyor, yoksa arayüzden düzenleme ve silme çalışmaz.
+    # Gerçek çözüm, girişte bir token verip her istekte onu kontrol etmek.
     try:
         sess_user_id = session['user']['kullanici_id']
     except Exception:

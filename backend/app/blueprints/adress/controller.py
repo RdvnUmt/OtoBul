@@ -1,6 +1,6 @@
 from sqlalchemy.sql import text
 from app.blueprints.adress.service import add_service, delete_service, update_service,get_service
-from app.utils.utils import dynamic_insert_parser
+from app.utils.utils import dynamic_insert_parser, set_clause
 
 
 
@@ -31,11 +31,7 @@ def delete_address_controller(data):
 
 
 def update_address_controller(data):
-    resultstr = ""
-    for item in(data.keys()):
-        resultstr =  resultstr  + f"{item} = :{item},"
-
-    object_set_sql = resultstr[:len(resultstr)-1]
+    object_set_sql = set_clause(data)
 
     statement = text(f"""UPDATE adres SET {object_set_sql} WHERE adres_id=:adres_id ;""")
     response  = update_service(data,statement)

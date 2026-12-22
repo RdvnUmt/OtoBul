@@ -1,6 +1,6 @@
 from sqlalchemy.sql import text
 from app.blueprints.otomobil.service import add_service,delete_service,update_service, get_service
-from app.utils.utils import get_method_parser
+from app.utils.utils import get_method_parser, set_clause
 from app.policies.policies import id_control_policy
 
 def add_otomobil_controller(data):
@@ -65,11 +65,7 @@ def update_otomobil_controller(data):
     if not (id_control_policy("otomobil", "otomobil_id", data)):
         return "Bunu yapmaya yetkiniz yok!",401
 
-    resultstr = ""
-    for item in(data.keys()):
-        resultstr =  resultstr  + f"{item} = :{item},"
-
-    object_set_sql = resultstr[:len(resultstr)-1]
+    object_set_sql = set_clause(data)
 
     statement = text(f""" UPDATE otomobil
                         INNER JOIN vasita_ilan ON vasita_ilan.vasita_id = otomobil.vasita_id
