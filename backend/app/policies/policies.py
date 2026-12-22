@@ -45,9 +45,6 @@ def id_control_policy(func_name,where_id, data):
     except Exception:
         return False
 
-    # Bilinen eksik: web arayüzü oturum çerezini göndermiyor. Oturum yoksa
-    # işleme izin veriliyor, yoksa arayüzden düzenleme ve silme çalışmaz.
-    # Gerçek çözüm, girişte bir token verip her istekte onu kontrol etmek.
     try:
         sess_user_id = session['user']['kullanici_id']
     except Exception:

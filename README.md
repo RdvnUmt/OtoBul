@@ -1,174 +1,135 @@
-# OtoBul - Gayrimenkul ve Taşıt İlan Platformu
+# OtoBul
 
-**OtoBul**, kullanıcıların gayrimenkul ve otomotiv sektöründeki varlıklarını listeleyebildiği, potansiyel alıcıların ise gelişmiş sorgulama ve filtreleme işlemleri yapabildiği, ölçeklenebilir bir e-ticaret platformudur.
+Araç ve emlak ilanlarının verildiği, arandığı ve favorilere eklendiği bir ilan sitesi. Arayüz Flutter (web), arka uç Flask, veritabanı MySQL.
 
-Bu proje, **BİL 372 Veritabanı Sistemleri** dersi kapsamında geliştirilmiştir.
+BİL 372 Veritabanı Sistemleri dersi için üç kişilik bir ekiple geliştirildi (2025).
 
+## Neler yapılabiliyor
 
-## 📋 İçindekiler
-- [Proje Hakkında](#proje-hakkında)
-- [Özellikler](#özellikler)
-- [Teknoloji Yığını](#teknoloji-yığını)
-- [Veritabanı Mimarisi](#veritabanı-mimarisi)
-- [Kurulum](#kurulum)
-- [Ekip Üyeleri](#ekip-üyeleri)
+- **Hesap:** Kayıt olma, giriş, profil bilgilerini güncelleme, hesabı silme. Şifreler bcrypt ile saklanıyor.
+- **İlan verme:** Sekiz ilan türü var. Her türün kendine özgü alanları bulunuyor:
+  - Vasıta: otomobil, motosiklet, karavan, tır
+  - Emlak: konut, arsa, turistik tesis, devre mülk
+- **Arama:** Kategoriye ve türe özgü alanlara göre filtreleme (vites, yakıt, oda sayısı, imar durumu...), fiyata ve tarihe göre sıralama, sayfalama.
+- **Favoriler ve ilanlarım:** İlanları favorilere ekleme, kendi ilanlarını listeleme, düzenleme ve silme.
 
-## 🚀 Proje Hakkında
+## Mimari
 
-Günümüzde tüketici alışkanlıklarının dijitalleşmesiyle birlikte, alıcı ve satıcıların güvenilir bir ortamda buluşması kritik bir ihtiyaçtır[cite: 8]. OtoBul, geniş yelpazeye yayılan varlık türlerini (Emlak ve Vasıta) tek bir merkezi sistem üzerinde kategorize ederek bu ihtiyaca çözüm sunar[cite: 10].
-
-Projenin temel amacı; veri bütünlüğünün korunduğu, performanslı ve kullanıcı dostu bir ticaret ortamı sağlamaktır[cite: 13].
-
-Flask Backend
-📌 Project Overview
-
-This project is a Flask-based backend API that provides the core server-side functionality for the application.
-The backend includes routing, database connections, validation logic, and business rules required by the system.
-
-🚀 Features
-
-Lightweight and modular Flask architecture
-Clean routing and controller structure
-Database connection & CRUD operations
-Environment variable support
-Validation and error-handling middleware
-Ready-to-deploy design
-
-🛠 Installation (Backend)
-
-Aşağıdaki adımlarla backend’i lokal ortamda çalıştırabilirsiniz.
-
-1️⃣ Clone the Repository
-
-```bash
-git clone <repository-url>
-cd <project-folder>
+```mermaid
+flowchart LR
+    A["Flutter web arayüzü"] -- "JSON / HTTP" --> B["Flask REST API<br/>routes → controller → service"]
+    B -- "SQLAlchemy + PyMySQL" --> C[("MySQL")]
 ```
 
-2️⃣ Create a Virtual Environment (recommended)
+Arka uçta her ilan türü ayrı bir Flask blueprint'i. Her blueprint üç katmandan oluşuyor: `routes.py` isteği alıyor, `controller.py` SQL'i hazırlıyor, `service.py` sorguyu çalıştırıp hataları yanıta çeviriyor. Sorgular ORM yerine elle yazılmış SQL; değerler her zaman parametre olarak gönderiliyor.
 
-```bash
-python -m venv venv
+### Veritabanı
+
+Şema genelleme/özelleştirme (supertype/subtype) yapısında. Bütün ilanların ortak alanları (başlık, fiyat, adres, sahibi) `Ilan` tablosunda; türe özgü alanlar alt tablolarda:
+
+```mermaid
+flowchart TD
+    Ilan --> Vasita_Ilan
+    Ilan --> Emlak_Ilan
+    Vasita_Ilan --> Otomobil
+    Vasita_Ilan --> Motosiklet
+    Vasita_Ilan --> Karavan
+    Vasita_Ilan --> Tir
+    Emlak_Ilan --> Arsa
+    Emlak_Ilan --> Yerleske_Ilan
+    Yerleske_Ilan --> Konut_Ilan
+    Yerleske_Ilan --> Turistik_Tesis
+    Yerleske_Ilan --> Devre_Mulk
 ```
 
-Activate environment:
+Bunlara ek olarak `Kullanici`, `Adres`, `Kategori`, `Favori` ve araçlar için `Marka → Seri → Model` tabloları var; toplam 19 tablo. Bir ilan silindiğinde alt tablolardaki kayıtları `ON DELETE CASCADE` ile siliniyor. Şemanın tamamı [`database/setup_all.sql`](database/setup_all.sql) dosyasında.
 
-Windows
+### API
 
-```bash
-venv\Scripts\activate
+| Uç nokta | Ne yapar |
+|---|---|
+| `POST /signup`, `POST /login`, `GET /logout`, `GET /user` | Kayıt, giriş, çıkış, oturumdaki kullanıcı |
+| `/user/get`, `/user/update`, `/user/delete` | Kullanıcı bilgileri |
+| `/<tür>/add`, `/<tür>/get`, `/<tür>/update`, `/<tür>/delete` | İlan işlemleri. `<tür>`: `otomobil`, `motosiklet`, `karavan`, `tir`, `konut`, `arsa`, `turistik`, `devre` |
+| `/favori/add`, `/favori/get`, `/favori/delete` | Favoriler |
+| `/adres/add`, `/adres/get`, `/adres/update`, `/adres/delete` | Adresler |
+
+`/<tür>/get` isteğine filtre ve sıralama gönderilebilir:
+
+```json
+{"where": {"sehir": "Ankara", "vites": "Otomatik"}, "orderby": {"fiyat": "ASC"}, "limit": 20}
 ```
 
-MacOS / Linux
+Bütün istekler için örnekler [`postman/`](postman/) klasöründeki Postman koleksiyonunda.
+
+## Çalıştırma
+
+Gerekenler: Python 3.12, MySQL 8, Flutter 3.38 veya üstü.
+
+**1. Veritabanı**
+
+MySQL'i Docker ile çalıştırmak için:
 
 ```bash
-source venv/bin/activate
+docker run -d --name otobul-db -e MYSQL_ROOT_PASSWORD=sifre -p 3306:3306 mysql:8.4 --lower-case-table-names=1
+docker exec -i otobul-db mysql -uroot -psifre < database/setup_all.sql
 ```
 
-3️⃣ Install Dependencies
+Kod tablo adlarını küçük harfle yazıyor. Linux'ta MySQL büyük-küçük harf ayırdığı için `--lower-case-table-names=1` ayarı gerekli; Windows'ta varsayılan olarak böyle.
 
-Tüm bağımlılıklar requirements.txt içerisindedir.
-Kurmak için:
+**2. Arka uç**
 
-```bash
-pip install -r requirements.txt
-```
-
-▶️ Running the Project
-
-Proje, run.py dosyası üzerinden başlatılır.
-
-```bash
-python run.py
-```
-
-Server başarılı bir şekilde başlatıldığında tipik olarak:
-
-* Running on <http://127.0.0.1:5000/>
-* Press CTRL+C to quit
-
-🤝 Contributing
-
-Pull request, issue veya önerileriniz memnuniyetle kabul edilir.
-
-📄 License
-
-This project is licensed under the MIT License.
-
-## ✨ Özellikler
-
-* **Kullanıcı Yönetimi:** Güvenli kayıt, giriş (hashlenmiş şifreler) ve profil yönetimi[cite: 160, 165].
-* **İlan Yönetimi:**
-    * **Vasıta:** Otomobil, Motosiklet, Karavan ve Tır gibi alt kategorilerde detaylı özellik girişi[cite: 50, 363].
-    * **Emlak:** Konut, Arsa, Turistik Tesis gibi türlere özel veri alanları[cite: 60, 297].
-* **Gelişmiş Arama ve Filtreleme:** Kategori, şehir, fiyat aralığı ve teknik özelliklere (vites tipi, m², oda sayısı vb.) göre dinamik filtreleme[cite: 199, 226].
-* **Favoriler:** Kullanıcıların ilgilendikleri ilanları favori listelerine ekleyebilmesi[cite: 37].
-* **Güvenlik:** Yetkilendirme (Authorization) ve sahiplik (Ownership) kontrolleri[cite: 174].
-
-## 🛠 Teknoloji Yığını
-
-Proje, **Backend** ve **Frontend** olmak üzere iki ana modülde geliştirilmiştir[cite: 1089].
-
-### Backend (Python & Flask)
-* **Framework:** Flask (MVC mimarisi: Controller -> Service -> Router)[cite: 1092, 1153].
-* **ORM/Veritabanı Bağlantısı:** SQLAlchemy, PyMySQL[cite: 1096].
-* **Güvenlik:** Flask-Bcrypt (Şifre hashleme), Flask-Session[cite: 1139, 1138].
-
-### Frontend (Flutter)
-* **SDK:** Flutter (Web tabanlı uygulama)[cite: 1192].
-* **Dil:** Dart.
-* **Routing:** go_router[cite: 1208].
-* **HTTP İstekleri:** http paketi[cite: 1208].
-
-### Veritabanı (MySQL)
-* **VTYS:** MySQL / InnoDB Motoru[cite: 16, 1108].
-* **Tasarım:** 3NF ve BCNF prensiplerine tam uyumluluk[cite: 14, 1116].
-
-## 🗄 Veritabanı Mimarisi
-
-Veritabanı tasarımı, karmaşık veri yapılarını yönetmek için **Genelleştirme/Özelleştirme (Supertype/Subtype)** modelini kullanır[cite: 1082].
-
-
-* **Inheritance (Kalıtım):** `ILAN` tablosu ana varlıktır. `VASITA` ve `EMLAK` tabloları bu tablodan türer. Örneğin bir otomobil ilanı için hiyerarşi şöyledir: `ILAN` -> `VASITA` -> `OTOMOBIL`[cite: 1082, 1085].
-* **Kısıtlamalar (Constraints):**
-    * Veri bütünlüğü için `ON DELETE CASCADE` kullanılmıştır[cite: 131].
-    * Mantıksal kontroller (Örn: $m2\_net \le m2\_brut$ veya $fiyat \ge 0$)[cite: 101, 107].
-* **İndeksleme:** Performans için `kategori_isim`, `fiyat`, `il_ilce` gibi sık sorgulanan alanlarda B-Tree indeksleme yapılmıştır[cite: 1115].
-
-## 💻 Kurulum
-
-Projeyi yerel ortamınızda çalıştırmak için aşağıdaki adımları izleyin.
-
-### Gereksinimler
-* Python 3.x
-* MySQL Server
-* Flutter SDK
-
-### 1. Veritabanı Kurulumu
-MySQL üzerinde `otobul` isminde bir veritabanı oluşturun ve `database/schema.sql` (varsa) dosyasını import edin.
-
-### 2. Backend Kurulumu
 ```bash
 cd backend
+python -m venv venv
+venv\Scripts\activate            # macOS / Linux: source venv/bin/activate
 pip install -r requirements.txt
-# .env dosyasını kendi veritabanı bilgilerinize göre düzenleyin
+set DATABASE_URL=mysql://root:sifre@localhost:3306/bil372proje    # macOS / Linux: export ...
 python run.py
 ```
 
-### 3. Frontend Kurulumu
+Sunucu `http://127.0.0.1:8080` adresinde açılır. Ayarlar ortam değişkenleriyle verilir:
+
+| Değişken | Varsayılan | Açıklama |
+|---|---|---|
+| `DATABASE_URL` | `mysql://root:123456@localhost:3306/bil372proje` | Veritabanı bağlantısı |
+| `SECRET_KEY` | her çalıştırmada rastgele | Oturum çerezlerini imzalayan anahtar |
+| `FLASK_DEBUG` | kapalı | `1` olursa hata ayıklama modu açılır |
+
+**3. Arayüz**
+
 ```bash
 cd frontend
 flutter pub get
 flutter run -d chrome
 ```
 
-## 👥 Ekip Üyeleri
+Arayüz arka ucu `frontend/lib/core/config/api_config.dart` dosyasındaki adreste arar. Arka uç çalışmıyorsa ana sayfa örnek ilanları gösterir.
 
-Rıdvan Umut Ünal (221101008) 
+## Klasörler
 
-Yusuf Mirza Çoban (221101003)
+```
+backend/
+  run.py                  sunucuyu başlatır
+  app/app.py              uygulama, giriş ve kayıt
+  app/blueprints/<tür>/   her ilan türünün routes / controller / service dosyaları
+  app/policies/           ilan sahibi kontrolü
+  app/utils/              veritabanı bağlantısı, sorgu yardımcıları
+frontend/lib/
+  features/               ekranlar: ana sayfa, ilan detay, ilan verme, hesap, giriş
+  core/services/          API istekleri
+database/
+  setup_all.sql           şema ve örnek veriler
+  migrations/             tablo tablo CRUD sorguları
+postman/                  API örnekleri
+```
 
-Taha Denizbek Tavlan (221101062)
+## Ekip
 
+- Rıdvan Umut Ünal ([@RdvnUmt](https://github.com/RdvnUmt))
+- Yusuf Mirza Çoban ([@MalumMRZ](https://github.com/MalumMRZ))
+- Taha Denizbek Tavlan ([@TahaTvln01](https://github.com/TahaTvln01))
 
+## Lisans
 
+[MIT](LICENSE)
