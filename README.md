@@ -4,6 +4,14 @@ Araç ve emlak ilanlarının verildiği, arandığı ve favorilere eklendiği bi
 
 BİL 372 Veritabanı Sistemleri dersi için üç kişilik bir ekiple geliştirildi (2025).
 
+![Ana sayfa: ilan listesi](docs/ana-sayfa.jpg)
+
+| İlan detayı | Filtreleme (vites: otomatik, yakıt: dizel) |
+|---|---|
+| ![İlan detayı](docs/ilan-detay.jpg) | ![Filtre sonucu](docs/filtre.jpg) |
+
+Ekran görüntülerindeki ilanlar örnek veridir. İlan fotoğrafları kategoriye göre seçilen hazır görsellerdir.
+
 ## Neler yapılabiliyor
 
 - **Hesap:** Kayıt olma, giriş, profil bilgilerini güncelleme, hesabı silme. Şifreler bcrypt ile saklanıyor.
@@ -12,6 +20,13 @@ BİL 372 Veritabanı Sistemleri dersi için üç kişilik bir ekiple geliştiril
   - Emlak: konut, arsa, turistik tesis, devre mülk
 - **Arama:** Kategoriye ve türe özgü alanlara göre filtreleme (vites, yakıt, oda sayısı, imar durumu...), fiyata ve tarihe göre sıralama, sayfalama.
 - **Favoriler ve ilanlarım:** İlanları favorilere ekleme, kendi ilanlarını listeleme, düzenleme ve silme.
+
+<details>
+<summary>İlan verme formu</summary>
+
+![İlan verme formu](docs/ilan-ver.jpg)
+
+</details>
 
 ## Mimari
 
