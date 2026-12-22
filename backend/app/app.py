@@ -71,6 +71,7 @@ def create_app():
     from app.blueprints.turistik.routes import turistik_tesis_route
     from app.blueprints.konut.routes import konut_ilan_route
     from app.blueprints.arsa.routes import arsa_route
+    from app.blueprints.tahmin.routes import tahmin_route
 
 
     app.register_blueprint(user_route,url_prefix='/user') 
@@ -84,6 +85,7 @@ def create_app():
     app.register_blueprint(turistik_tesis_route, url_prefix = '/turistik')
     app.register_blueprint(konut_ilan_route, url_prefix = '/konut')
     app.register_blueprint(arsa_route, url_prefix = '/arsa')
+    app.register_blueprint(tahmin_route, url_prefix = '/tahmin')
 
 
     from app.blueprints.user.controller import get_user_controller, add_user_controller    

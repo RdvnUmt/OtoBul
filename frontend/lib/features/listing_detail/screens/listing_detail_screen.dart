@@ -7,6 +7,7 @@ import '/core/models/listing_model.dart';
 import '/core/services/auth_service.dart';
 import '/core/services/favorite_service.dart';
 import '/shared/app_footer.dart';
+import '/shared/widgets/price_estimate_card.dart';
 
 class ListingDetailScreen extends StatelessWidget {
   final Listing? listing;
@@ -114,9 +115,37 @@ class ListingDetailScreen extends StatelessWidget {
               ],
             ),
           ),
+          // Otomobil ilanlarında AracTahmin modelinin fiyat tahmini
+          if (listing.subCategory == 'otomobil') ...[
+            const SizedBox(height: 24),
+            PriceEstimateCard(
+              autoLoad: true,
+              buildRequest: () => _estimateRequest(listing),
+            ),
+          ],
         ],
       ),
     );
+  }
+
+  /// Fiyat tahmini için ilanın araç bilgileri (backend alan adlarıyla).
+  Map<String, dynamic> _estimateRequest(Listing listing) {
+    final d = listing.details;
+    return {
+      'marka_name': d['markaName'],
+      'model_yili': d['modelYili'],
+      'km': d['km'],
+      'motor_gucu': d['motorGucu'],
+      'motor_hacmi': d['motorHacmi'],
+      'yakit_tipi': d['yakit'],
+      'vites': d['vites'],
+      'kasa_tipi': d['kasaTipi'],
+      'cekis': d['cekis'],
+      'garanti': d['garanti'],
+      'takas': listing.takas ? 1 : 0,
+      'kimden': listing.kimden.label,
+      'fiyat': listing.price,
+    };
   }
 
   Widget _buildBackButton(BuildContext context) {

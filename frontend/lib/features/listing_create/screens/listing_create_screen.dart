@@ -12,6 +12,7 @@ import '../widgets/listing_description_editor.dart';
 import '../widgets/listing_details_form.dart';
 import '../widgets/listing_details/listing_details_draft.dart';
 import '../widgets/listing_edit_seed.dart';
+import '/shared/widgets/price_estimate_card.dart';
 
 class ListingCreateScreen extends StatefulWidget {
   const ListingCreateScreen({super.key, this.initialExtra});
@@ -833,6 +834,21 @@ class _ListingCreateScreenState extends State<ListingCreateScreen> {
                         draft: _detailsDraft, // ✅
                       ),
                       const SizedBox(height: 16),
+
+                      // Otomobil ilanında AracTahmin modeliyle fiyat önerisi
+                      if (_mainCategory == ListingMainCategory.vasita &&
+                          _vasitaCategory == ListingVasitaCategory.otomobil) ...[
+                        PriceEstimateCard(
+                          buildRequest: () => {
+                            ..._buildOtomobilPayload(),
+                            'model_yili': _intOrNull(_detailsDraft.modelYiliCtrl.text),
+                          },
+                          onUsePrice: (price) => setState(() {
+                            _detailsDraft.priceCtrl.text = price.toString();
+                          }),
+                        ),
+                        const SizedBox(height: 16),
+                      ],
 
                       ListingDescriptionEditor(controller: _descriptionController),
                       const SizedBox(height: 16),
