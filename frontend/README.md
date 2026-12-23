@@ -1,3 +1,3 @@
-# OtoBul arayüzü
+# OtoBul front end
 
-Flutter web arayüzü. Kurulum ve çalıştırma için ana [README](../README.md) dosyasına bakın.
+Flutter web front end. See the main [README](../README.md) for setup.
